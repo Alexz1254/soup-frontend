@@ -1,0 +1,78 @@
+/* Базовые стили — заполним на шаге рендеринга карточек */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+
+.project-page {
+  max-width: 720px;
+}
+
+.project-page h1 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #2a4bb5;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.description p { margin: 8px 0; }
+
+.parent-link,
+.children {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.parent-link a,
+.children a {
+  color: #2a4bb5;
+  text-decoration: underline;
+}
+
+.project-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card h2 a:hover {
+  text-decoration: underline;
+}
+.company-about {
+  margin-top: 12px;
+  color: #444;
+  font-size: 0.95rem;
+  max-width: 720px;
+}
+
+.company-about p {
+  margin: 8px 0;
+}
+
+.company-contact {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.company-contact a {
+  color: #2a4bb5;
+}
+
+.company-links {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.company-link {
+  font-size: 0.9rem;
+  color: #2a4bb5;
+  text-decoration: underline;
+}
