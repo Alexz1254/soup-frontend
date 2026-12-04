@@ -285,3 +285,40 @@ main {
   text-underline-offset: 2px;
 }
 
+.install-wrap {
+  position: relative;
+  margin: 16px 0 0;
+}
+
+.install-wrap .install {
+  margin: 0;
+  padding-right: 80px;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border: 1px solid #555;
+  background: #2a2a2a;
+  color: #f0f0f0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: #3a3a3a;
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid #2a4bb5;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn { transition: none; }
+}

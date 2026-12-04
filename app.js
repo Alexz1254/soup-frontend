@@ -322,11 +322,35 @@ function projectPage(project, allProjects) {
     if (tags.children.length > 0) container.appendChild(tags);
   }
 
-  if (present(project.install)) {
+    if (present(project.install)) {
+    const installWrap = document.createElement('div');
+    installWrap.className = 'install-wrap';
+
     const pre = document.createElement('pre');
     pre.className = 'install';
     pre.textContent = text(project.install);
-    container.appendChild(pre);
+    installWrap.appendChild(pre);
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'copy-btn';
+    copyBtn.textContent = 'Copy';
+    copyBtn.setAttribute('aria-label', 'Copy install command');
+    copyBtn.addEventListener('click', () => {
+      const cmd = text(project.install);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(() => {
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+        }).catch(() => {
+          copyBtn.textContent = 'Failed';
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+        });
+      }
+    });
+
+    installWrap.appendChild(copyBtn);
+    container.appendChild(installWrap);
   }
 
   if (Array.isArray(project.links) && project.links.length > 0) {
